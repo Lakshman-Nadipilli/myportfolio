@@ -1,0 +1,112 @@
+{
+    "personal_info": {
+        "name": "Lakshman Kumar<br>Nadipilli",
+        "title": "Senior Full Stack Java Developer",
+        "contact": {
+            "phone": "312-868-9952",
+            "email": "nadipillilakshmankumar@gmail.com",
+            "linkedin": "LinkedIn"
+        },
+        "hero_image": "image.png",
+        "real_profile_image": "IMG_7287.jpg"
+    },
+    "summary": "Senior Full Stack Java Developer with nearly 5 years of experience designing, building, and supporting scalable enterprise applications across financial services, healthcare technology, HR tech, and e-commerce domains. Deep expertise in Core Java, Spring ecosystem, React.js, AWS, cloud deployments, and CI/CD.",
+    "experience": [
+        {
+            "role": "Full Stack Java Developer",
+            "company": "Fidelity Investments",
+            "location": "Westlake, TX",
+            "duration": "June 2024 \u2013 Present",
+            "bullets": [
+                "Architected and developed scalable Spring Boot microservices and RESTful APIs powering high-volume financial transaction processing.",
+                "Built responsive, data-driven React.js single-page applications (SPAs) for customer-facing investment dashboards.",
+                "Engineered event-driven asynchronous processing pipelines using Apache Kafka to decouple high-frequency transaction events.",
+                "Optimized critical backend services and JPA/Hibernate queries, reducing API latency by 30%."
+            ]
+        },
+        {
+            "role": "Full Stack Java Developer (Project Engineer)",
+            "company": "WIPRO Ltd.",
+            "location": "Hyderabad, India",
+            "duration": "September 2022 \u2013 July 2023",
+            "bullets": [
+                "Developed and enhanced core modules of the Bullhorn Applicant Tracking System (ATS), improving recruiter productivity by 30%.",
+                "Engineered scalable React.js dashboards for enterprise-level recruiter analytics.",
+                "Optimized database query performance reducing average API response latency by 20%.",
+                "Automated build and deployment lifecycle using Jenkins CI/CD pipelines."
+            ]
+        },
+        {
+            "role": "Full Stack Java Developer",
+            "company": "HSBC",
+            "location": "Hyderabad, India",
+            "duration": "June 2021 \u2013 July 2022",
+            "bullets": [
+                "Contributed to the design and development of a HIPAA-compliant patient health records management platform using Java, Spring Boot, and React.js.",
+                "Implemented strict RBAC using Spring Security and OAuth 2.0 with differentiated access levels for clinical users.",
+                "Integrated Apache Kafka for asynchronous event-driven communication between healthcare microservices.",
+                "Deployed backend microservices on AWS EC2 with Docker containerization."
+            ]
+        },
+        {
+            "role": "Full Stack Java Developer Intern",
+            "company": "Avon Technologies Pvt. Ltd.",
+            "location": "Hyderabad, India",
+            "duration": "December 2019 \u2013 August 2020",
+            "bullets": [
+                "Architected and delivered a full-featured e-commerce web platform backend using Java, Spring Boot, and MySQL.",
+                "Built dynamic, conversion-focused frontend interfaces using React.js.",
+                "Integrated Razorpay and Stripe payment gateways with server-side verification and AWS SES emails.",
+                "Optimized MySQL query performance reducing peak-hour database load by 22%."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "degree": "Master of Science, Computer Science",
+            "institution": "Illinois Institute of Technology, Chicago, IL",
+            "year": "May 2025",
+            "logo_url": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjY2MwMDAwIiByeD0iNTAiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj5JSVQ8L3RleHQ+PC9zdmc+"
+        },
+        {
+            "degree": "Bachelor of Technology, Computer Science and Engineering",
+            "institution": "GMR Institute of Technology, Rajam, INDIA",
+            "year": "May 2023",
+            "logo_url": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMDAzMzY2IiByeD0iNTAiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjUwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj5HTVJJVDwvdGV4dD48L3N2Zz4="
+        }
+    ],
+    "skills": [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "Hibernate",
+        "RESTful APIs",
+        "Microservices",
+        "React.js",
+        "Angular",
+        "TypeScript",
+        "JavaScript ES6+",
+        "AWS (EC2, ECS, Lambda, S3, RDS)",
+        "Docker",
+        "Kubernetes",
+        "GitHub Actions",
+        "Jenkins",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Apache Kafka",
+        "JUnit",
+        "Mockito",
+        "Postman",
+        "Agile/Scrum",
+        "CI/CD"
+    ],
+    "certifications": [
+        "Java Full Stack Development (StackRoute)",
+        "Machine Learning Fundamentals (Internshala)",
+        "Foundations of AI (SkillUp India)"
+    ],
+    "publications": [
+        "YOLO-based Object Detection for Self-Driving Cars \u2014 Journal of Advanced Research in Automotive Technology (2021)"
+    ]
+}

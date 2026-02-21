@@ -1,0 +1,628 @@
+/* =========================================
+   VARIABLES & LIQUID GLASS TOKENS
+   ========================================= */
+:root {
+    /* Color Palette */
+    --bg-color: #0b0c10;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --accent-blue: #0A84FF;
+    --accent-purple: #BF5AF2;
+    --accent-pink: #FF375F;
+
+    /* Liquid Glass specific iOS tokens */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(24px) saturate(180%);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --glass-radius: 28px;
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* =========================================
+   RESET & TYPOGRAPHY
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* =========================================
+   BACKGROUND MESH (Liquid Feel)
+   ========================================= */
+.background-mesh {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 50%, rgba(10, 132, 255, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(191, 90, 242, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(255, 55, 95, 0.1), transparent 40%);
+    filter: blur(60px);
+    animation: pulseMesh 15s ease-in-out infinite alternate;
+}
+
+@keyframes pulseMesh {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    100% {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+/* =========================================
+   LAYOUT & CONTAINERS
+   ========================================= */
+.portfolio-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* =========================================
+   LIQUID GLASS PANELS
+   ========================================= */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--glass-radius);
+    padding: 32px;
+    box-shadow: var(--glass-shadow);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine effect on hover */
+.glass-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: all 0.7s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.glass-panel:hover::before {
+    left: 200%;
+}
+
+.glass-panel:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+    /* Slightly brighter on hover */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition-smooth);
+}
+
+.portfolio-section.expanded .panel-header {
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 16px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.panel-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.panel-header .icon {
+    font-size: 1.5rem;
+}
+
+.chevron {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.portfolio-section.expanded .chevron {
+    transform: rotate(180deg);
+}
+
+/* Accordion Content Container */
+.section-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.section-content>div {
+    overflow: hidden;
+    padding-top: 0;
+    transition: padding-top 0.5s;
+}
+
+.portfolio-section.expanded .section-content {
+    grid-template-rows: 1fr;
+}
+
+.portfolio-section.expanded .section-content>div {
+    padding-top: 8px;
+}
+
+/* Subtle glow when hovering over collapsed sections */
+.portfolio-section:not(.expanded):hover .panel-header h3 {
+    color: var(--accent-blue);
+    text-shadow: 0 0 8px rgba(10, 132, 255, 0.5);
+}
+
+/* =========================================
+   TYPOGRAPHY SPECIFICS
+   ========================================= */
+.gradient-text {
+    background: linear-gradient(135deg, #ffffff 0%, #a8b1ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 3.5rem;
+    /* Larger for impact */
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+    line-height: 1.1;
+    display: block;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text h2 {
+    font-size: 1.8rem;
+    /* Slightly larger */
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+}
+
+.contact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chip {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition-smooth);
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-4px) scale(1.1);
+    /* Magnify effect */
+    box-shadow: 0 8px 24px rgba(10, 132, 255, 0.4);
+    /* Liquid Glass blue glow */
+    border-color: rgba(255, 255, 255, 0.4);
+    z-index: 10;
+}
+
+/* Flip Card Structure */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+    cursor: pointer;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: float 6s ease-in-out infinite;
+}
+
+.profile-real {
+    border: 4px solid var(--accent-purple);
+}
+
+.hero-image-container {
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    box-shadow: 0 0 30px rgba(10, 132, 255, 0.3);
+}
+
+.summary-container {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-container h3 {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.summary-container p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* =========================================
+   TIMELINE (EXPERIENCE)
+   ========================================= */
+.timeline {
+    position: relative;
+    padding-left: 32px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    /* Precision tweak */
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-blue) 0%, rgba(255, 255, 255, 0.1) 100%);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+    width: 100%;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -27px;
+    /* 32 - 27 = 5. 5 + 6 = 11. */
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    box-shadow: 0 0 10px var(--accent-blue);
+    z-index: 2;
+}
+
+.timeline-content h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.timeline-content .company {
+    color: var(--accent-purple);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.timeline-content .duration {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.timeline-content ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.timeline-content li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.timeline-content li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-pink);
+    opacity: 0.7;
+}
+
+/* =========================================
+   SKILLS, EDUCATION & CERTS
+   ========================================= */
+.side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.skill-tag:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-4px) scale(1.1);
+    /* Magnify effect */
+    box-shadow: 0 8px 24px rgba(10, 132, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.4);
+    z-index: 10;
+    color: #fff;
+}
+
+.education-item,
+.cert-item {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.education-item:last-child,
+.cert-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.education-item h4 {
+    font-size: 1.05rem;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.edu-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.edu-logo {
+    max-width: 48px;
+    max-height: 48px;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.education-item .institution,
+.cert-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.education-item .year {
+    font-size: 0.8rem;
+    color: var(--accent-purple);
+    margin-top: 4px;
+    display: block;
+}
+
+/* =========================================
+   ANIMATIONS & KEYFRAMES
+   ========================================= */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Initial hidden states for IntersectionObserver */
+.scale-in,
+.slide-up {
+    opacity: 0;
+}
+
+.scale-in {
+    transform: scale(0.95);
+}
+
+.slide-up {
+    transform: translateY(30px);
+}
+
+/* Animated classes injected by JS */
+.animate.scale-in {
+    animation: scaleIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate.slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes scaleIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation Delays */
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
+
+.delay-4 {
+    animation-delay: 0.4s;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 992px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .glass-panel {
+        padding: 24px;
+    }
+
+    .gradient-text {
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 16px;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .contact-chips {
+        justify-content: center;
+    }
+
+    .timeline::before {
+        left: 11px;
+        /* Consistent with desktop precision */
+    }
+}
