@@ -10,18 +10,18 @@
         "hero_image": "image.png",
         "real_profile_image": "IMG_7287.jpg"
     },
-    "summary": "Senior Full Stack Java Developer with nearly 5 years of experience designing, building, and supporting scalable enterprise applications across financial services, healthcare technology, HR tech, and e-commerce domains. Deep expertise in Core Java, Spring ecosystem, React.js, AWS, cloud deployments, and CI/CD.",
+    "summary": "Senior Full Stack Java Developer with 5+ years of experience delivering scalable enterprise applications across financial services, telecom, HR tech, and e-commerce. Proven full stack delivery from Figma wireframes to production \u2014 developing responsive HTML5/CSS3 frontends in React.js with Tailwind CSS and Bootstrap, and integrating Spring Boot REST APIs. Strong database engineering background with PostgreSQL and Oracle. Experienced with data infrastructure pipelines and cloud-native architectures.",
     "experience": [
         {
             "role": "Full Stack Java Developer",
-            "company": "Fidelity Investments",
-            "location": "Westlake, TX",
+            "company": "T-Mobile",
+            "location": "Overland Park, KS",
             "duration": "June 2024 \u2013 Present",
             "bullets": [
-                "Architected and developed scalable Spring Boot microservices and RESTful APIs powering high-volume financial transaction processing.",
-                "Built responsive, data-driven React.js single-page applications (SPAs) for customer-facing investment dashboards.",
-                "Engineered event-driven asynchronous processing pipelines using Apache Kafka to decouple high-frequency transaction events.",
-                "Optimized critical backend services and JPA/Hibernate queries, reducing API latency by 30%."
+                "Designed and developed scalable Spring Boot microservices and RESTful APIs powering high-volume customer account management, wireless plan provisioning, and real-time billing workflows \u2014 applying Spring Data JPA and Spring JPA with PostgreSQL and Oracle.",
+                "Built responsive React.js SPAs using HTML5, CSS3, Tailwind CSS, and Bootstrap \u2014 translating Figma wireframes into polished, accessible front-end components.",
+                "Engineered an Amazon S3-backed data pipeline for automated ingestion of third-party network usage files \u2014 integrating AWS Lambda triggers with Spring Batch jobs.",
+                "Engineered event-driven pipelines using Apache Kafka to decouple high-frequency billing events from core services \u2014 improving throughput and resilience during peak load."
             ]
         },
         {
@@ -30,34 +30,34 @@
             "location": "Hyderabad, India",
             "duration": "September 2022 \u2013 July 2023",
             "bullets": [
-                "Developed and enhanced core modules of the Bullhorn Applicant Tracking System (ATS), improving recruiter productivity by 30%.",
-                "Engineered scalable React.js dashboards for enterprise-level recruiter analytics.",
-                "Optimized database query performance reducing average API response latency by 20%.",
-                "Automated build and deployment lifecycle using Jenkins CI/CD pipelines."
+                "Developed and enhanced core modules of the Bullhorn Applicant Tracking System (ATS) \u2014 a large-scale Java and Spring Boot enterprise platform \u2014 improving recruiter productivity by 30%.",
+                "Built and maintained RESTful APIs for the full candidate lifecycle with complex SQL queries and Oracle PL/SQL procedures for reporting, deduplication, and data integrity enforcement.",
+                "Engineered scalable React.js dashboards with HTML5, CSS3, and Bootstrap \u2014 implementing Figma wireframes into responsive recruiter analytics views.",
+                "Profiled and resolved slow SQL queries in Oracle and PostgreSQL \u2014 refactored Hibernate fetch strategies and applied execution plan tuning \u2014 reducing average API latency by 20%."
             ]
         },
         {
             "role": "Full Stack Java Developer",
             "company": "HSBC",
             "location": "Hyderabad, India",
-            "duration": "June 2021 \u2013 July 2022",
+            "duration": "June 2021 \u2013 August 2022",
             "bullets": [
-                "Contributed to the design and development of a HIPAA-compliant patient health records management platform using Java, Spring Boot, and React.js.",
-                "Implemented strict RBAC using Spring Security and OAuth 2.0 with differentiated access levels for clinical users.",
-                "Integrated Apache Kafka for asynchronous event-driven communication between healthcare microservices.",
-                "Deployed backend microservices on AWS EC2 with Docker containerization."
+                "Contributed to design and development of core retail banking modules using Java, Spring Boot, and React.js \u2014 enabling secure digital account management and fund transfers.",
+                "Built and maintained RESTful APIs for banking workflows \u2014 writing complex SQL and Oracle PL/SQL stored procedures for reporting and batch reconciliation.",
+                "Implemented RBAC using Spring Security and OAuth 2.0 with tiered access \u2014 ensuring AML, KYC, and GDPR compliance with full audit logging.",
+                "Integrated Apache Kafka for asynchronous event-driven communication \u2014 real-time transaction notifications, fraud alert broadcasting, and payment status pipelines."
             ]
         },
         {
             "role": "Full Stack Java Developer Intern",
             "company": "Avon Technologies Pvt. Ltd.",
             "location": "Hyderabad, India",
-            "duration": "December 2019 \u2013 August 2020",
+            "duration": "July 2019 \u2013 December 2020",
             "bullets": [
-                "Architected and delivered a full-featured e-commerce web platform backend using Java, Spring Boot, and MySQL.",
-                "Built dynamic, conversion-focused frontend interfaces using React.js.",
-                "Integrated Razorpay and Stripe payment gateways with server-side verification and AWS SES emails.",
-                "Optimized MySQL query performance reducing peak-hour database load by 22%."
+                "Architected and delivered a full-featured e-commerce web platform using Java, Spring Boot, and MySQL \u2014 enabling product catalog management and end-to-end order lifecycle processing.",
+                "Built responsive frontend interfaces using React.js, HTML5, CSS3, Tailwind CSS, and Bootstrap \u2014 implementing Figma design mockups into a multi-step checkout flow.",
+                "Integrated Razorpay and Stripe payment gateways with server-side verification, idempotent webhook handling, and automated email triggers via AWS SES.",
+                "Implemented a personalized product recommendation engine (Python ML microservice API) and real-time sales analytics dashboard \u2014 increasing cross-sell conversion by 18%."
             ]
         }
     ],
@@ -78,28 +78,26 @@
     "skills": [
         "Java",
         "Spring Boot",
+        "Spring Data JPA",
         "Spring Security",
-        "Hibernate",
-        "RESTful APIs",
         "Microservices",
+        "RESTful APIs",
         "React.js",
-        "Angular",
         "TypeScript",
         "JavaScript ES6+",
-        "AWS (EC2, ECS, Lambda, S3, RDS)",
+        "Tailwind CSS",
+        "Bootstrap",
+        "PostgreSQL",
+        "Oracle",
+        "MySQL",
+        "AWS",
         "Docker",
         "Kubernetes",
-        "GitHub Actions",
-        "Jenkins",
-        "PostgreSQL",
-        "MySQL",
-        "MongoDB",
         "Apache Kafka",
-        "JUnit",
-        "Mockito",
-        "Postman",
-        "Agile/Scrum",
-        "CI/CD"
+        "Jenkins",
+        "GitHub Actions",
+        "JUnit 5",
+        "GraphQL"
     ],
     "certifications": [
         "Java Full Stack Development (StackRoute)",

@@ -163,10 +163,5 @@ function initAnimations() {
     });
 
     // --- Hero Flip Logic ---
-    const flipCard = document.getElementById('hero-flip');
-    if (flipCard) {
-        flipCard.addEventListener('dblclick', () => {
-            flipCard.classList.toggle('flipped');
-        });
-    }
+    // Flipping is now handled purely via CSS :hover on .flip-card
 }
